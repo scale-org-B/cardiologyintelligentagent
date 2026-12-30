@@ -1,0 +1,20 @@
+# profile=local：业务配置从 Nacos public 命名空间读取
+spring:
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+      config:
+        enabled: true
+        file-extension: yaml
+        group: DEFAULT_GROUP
+      discovery:
+        enabled: true
+    sentinel:
+      enabled: true
+      eager: true
+      transport:
+        dashboard: ${SENTINEL_DASHBOARD_HOST:127.0.0.1}:${SENTINEL_DASHBOARD_PORT:18858}
+
+feign:
+  sentinel:
+    enabled: true
